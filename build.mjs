@@ -26,3 +26,14 @@ writeFileSync(
   '<svg xmlns="http://www.w3.org/2000/svg">' + sprite + "</svg>",
 );
 copyFileSync("node_modules/lucide-static/LICENSE", "public/icons-LICENSE.txt");
+
+// Assemble the panoramic homepage loop from the checked-in binary parts.
+import { createHash } from "node:crypto";
+const loop = Buffer.concat(Array.from({ length: 7 }, (_, i) =>
+  readFileSync("film/torrente.part" + String(i).padStart(2, "0"))
+));
+if (createHash("sha256").update(loop).digest("hex") !==
+    "1a774e38115d77fd10cec2028ae19a39a4627b8d62370232a68fc4b6a7c0cd91") {
+  throw new Error("Montaggio del torrente incompleto");
+}
+writeFileSync("public/media/torrente-v2.mp4", loop);

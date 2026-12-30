@@ -2,3 +2,4 @@ node_modules/
 .vercel/
 public/leaflet*
 public/icons*
+public/media/torrente-v2.mp4
