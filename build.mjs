@@ -6,7 +6,7 @@ for (const f of ["leaflet.js", "leaflet.css", "../LICENSE"])
   );
 import { readFileSync, writeFileSync } from "node:fs";
 const icons =
-  "layers files waves route tree-pine flame land-plot square-dashed scan plus minus arrow-up-right chevron-right x arrow-left download info map search leaf navigation map-pin list-filter crosshair chevron-down".split(
+  "wheat layers files waves route tree-pine flame land-plot square-dashed scan plus minus arrow-up-right chevron-right x arrow-left download info map search leaf navigation map-pin list-filter crosshair chevron-down".split(
     " ",
   );
 let sprite = icons

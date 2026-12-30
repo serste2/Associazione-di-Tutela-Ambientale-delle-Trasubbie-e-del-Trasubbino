@@ -13,3 +13,6 @@ Eseguire `npm ci` e `npm start` con Node e Python 3. Aprire http://localhost:800
 - sir, acque, strade, incendi e istituti provengono dall’Atlante ATA 2026. Geometrie WGS84 semplificate, archivio SIR 27/11/2026. Il file campioni usa le 45 misure NDVI di luglio 2022–2026 con campioni in ordine cronologico.
 - rilievo.json contiene la base ombreggiata calcolata su Mapzen Terrain Tiles (AWS Open Data, Terrarium z11) e limiti sudovest/nordest. https://registry.opendata.aws/terrain-tiles/
 - Le ortofoto sono visualizzate dal WMS GeoScopio. Il cambio di sfondo mantiene centro e scala, salvo lo zoom minimo per la consultazione delle ortofoto.
+
+## Aziende agricole
+public/agricole.json distingue i terreni ATA dalle attività puntuali OSM (estratto Toscana download.openstreetmap.fr, ODbL). I punti riportano i link agli oggetti di origine. Fascia esplorativa di 1200 m, deduplicazione per attività. Copertura parziale.

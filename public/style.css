@@ -634,3 +634,7 @@ dialog button {
     top: 40%;
   }
 }
+.farmIcon {display:grid;place-items:center;border-radius:50%;background:#906009;color:white;border:2px solid white;box-shadow:0 1px 5px #0004}
+#farms {padding:10px;background:#faf5e8;border-radius:10px;margin:6px 0}
+#farms select {width:100%;margin-bottom:6px}
+#farms small {display:block;font-size:11px;line-height:1.5;color:#694806}

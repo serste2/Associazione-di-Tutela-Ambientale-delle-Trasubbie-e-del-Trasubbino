@@ -118,6 +118,7 @@ const spec = [
   ["strade", "Viabilità", "route", "#946c3b", false],
   ["incendi", "Incendi 2024–2025", "flame", "#c34032", false],
   ["istituti", "Istituti venatori", "land-plot", "#795694", false],
+  ["agricole", "Aziende agricole", "wheat", "#926307", false],
   ["campioni", "Vegetazione · NDVI", "leaf", "#51852b", false],
 ];
 const data = {},
@@ -173,6 +174,7 @@ function enable(k, on) {
   $("on-" + k).checked = on;
   if (on) groups[k].addTo(map);
   else map.removeLayer(groups[k]);
+  if (k === "agricole") $("farms").hidden = !on;
   if (k === "atti") $("legend").hidden = !on;
 }
 function focus(key) {
@@ -232,6 +234,27 @@ function initLayers() {
         interactive: false,
         style: { color, weight: 2.2, fillOpacity: 0.16 },
       }).addTo(g);
+    else if (k === "agricole") {
+      g.getAttribution = () => '© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>';
+      const items = data[k].map((a,i) => {
+        $("farm").add(new Option(a.name,String(i)));
+        const item = a.geo ? L.geoJSON(a.geo,{style:{color, weight:3, fillColor:"#edb526",fillOpacity:.46}})
+          : L.marker(a.point,{title:a.name,alt:a.name,icon:L.divIcon({className:"farmIcon",html:icon("wheat"),iconSize:[28,28]})});
+        const link = (url,label) => url ? '<a target="_blank" rel="noopener" href="'+esc(url)+'">'+label+' ↗</a> ' : "";
+        item.bindTooltip(esc(a.name)).bindPopup("<b>"+esc(a.name)+"</b><small>"+esc(a.note)+"</small>"+link(a.osm,"OSM")+link(a.url,"Sito"),{maxWidth:224,autoPanPaddingTopLeft:mobile()?[20,90]:[380,30]}).addTo(g);
+        return item;
+      });
+      $("farm").onchange = e => {
+        const i=e.target.value;
+        if(i==="") return;
+        if(mobile()) collapse();
+        const m=items[i];
+        if(m.getBounds) fit(m.getBounds(),16);
+        else fit(L.latLngBounds([m.getLatLng()]),15);
+        m.openPopup();
+        e.target.value="";
+      };
+    }
     else if (k === "campioni") {
       for (const [code, areas] of Object.entries(data[k]))
         for (const [part, a] of Object.entries(areas)) {
