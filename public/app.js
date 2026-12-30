@@ -21,13 +21,14 @@ const map = L.map("map", {
 });
 L.control.attribution({ prefix: false }).addTo(map);
 L.control.scale({ imperial: false, position: "bottomleft" }).addTo(map);
-let fondo;
+let fondo, curves;
 function background() {
   const v = $("sfondo").value;
-  if (fondo) map.removeLayer(fondo);
+  if (fondo) map.removeLayer(fondo); if(curves) map.removeLayer(curves);
   $("status").textContent = "";
   if (v === "none") return;
   if (v === "relief") {
+    curves=L.imageOverlay("media/curve.webp",data.rilievo[1],{pane:"tilePane",opacity:.74,zIndex:2}).addTo(map);
     fondo = L.imageOverlay(data.rilievo[0], data.rilievo[1], {
       pane: "tilePane",
       attribution: "Rilievo · Mapzen / AWS Terrain Tiles",
@@ -112,9 +113,9 @@ const colors = {
   "Approfondimento richiesto": "#734792",
 };
 const spec = [
-  ["sir", "Perimetro del SIR", "square-dashed", "#11705b", true],
+  ["sir", "Perimetro del SIR", "square-dashed", "#426534", true],
   ["atti", "VIncA e autorizzazioni", "files", "#ad531a", true],
-  ["acque", "Corsi d’acqua", "waves", "#217dbe", true],
+  ["acque", "Corsi d’acqua", "waves", "#2437d5", true],
   ["strade", "Viabilità", "route", "#946c3b", false],
   ["incendi", "Incendi 2024–2025", "flame", "#c34032", false],
   ["istituti", "Istituti venatori", "land-plot", "#795694", false],
@@ -477,6 +478,7 @@ function draw() {
   }
 }
 function update() {
+  document.querySelectorAll("[data-anno]").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.anno===$("year").value)));
   const q = clean($("q").value.trim());
   matches = data.atti.filter(
     (r) =>
@@ -687,6 +689,8 @@ try {
   show("layers");
   initLayers();
   setup();
+  if(location.hash==="#habitat")enable("atti",false);
+  document.querySelectorAll("[data-anno]").forEach(b=>b.onclick=()=>{ $("year").value=b.dataset.anno;enable("atti",true);update();if(current==="details")show("list"); });
 } catch (err) {
   console.error(err);
   $("status").textContent = "Caricamento incompleto. Ricarica la pagina.";

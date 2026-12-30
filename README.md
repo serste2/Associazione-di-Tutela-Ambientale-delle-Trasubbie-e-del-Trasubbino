@@ -16,3 +16,6 @@ Eseguire `npm ci` e `npm start` con Node e Python 3. Aprire http://localhost:800
 
 ## Aziende agricole
 public/agricole.json distingue i terreni ATA dalle attività puntuali OSM (estratto Toscana download.openstreetmap.fr, ODbL). I punti riportano i link agli oggetti di origine. Fascia esplorativa di 1200 m, deduplicazione per attività. Copertura parziale.
+
+## Anteprima del sito ATA
+Pagine statiche in public. La home usa il filmato del 16 maggio 2026 (20260516_161302.mp4) e la foto 20260516_161308.jpg di Serena Stelitano. La scheda Biodiversità usa Trasubbie_Potamon.png. Identificazione a livello di genere. Santolina illustrativa. Il rilievo comprende curve indicative ogni 20 m derivate dalle stesse tessere Mapzen, su griglia geografica. Licenze tipografiche OFL in public/media.
