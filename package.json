@@ -1,0 +1,12 @@
+{
+  "name": "atlante-trasubbie",
+  "private": true,
+  "scripts": {
+    "build": "node build.mjs",
+    "start": "npm run build && python3 -m http.server --directory public 8000"
+  },
+  "dependencies": {
+    "leaflet": "1.9.4",
+    "lucide-static": "0.468.0"
+  }
+}
